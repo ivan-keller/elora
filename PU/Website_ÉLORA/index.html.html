@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ÉLORA</title>
+
+  <link rel="icon" type="image/x-icon" href="../img/favicon.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Playfair Display", Georgia, serif;
+      color: #343326;
+      background: #f8f6f0;
+    }
+
+    /* Alle Texte und Formulare werden in derselben Schriftart angezeigt */
+    button, input, textarea, select {
+      font-family: inherit;
+    }
+
+    /* Titelbild und Navigation */
+    .hero {
+      height: 100vh;
+      min-height: 570px;
+      position: relative;
+      background:
+        linear-gradient(rgba(35, 34, 24, .35), rgba(35, 34, 24, .35)),
+        url("../img/ÉLORA TITEL BILD.png") center/cover no-repeat;
+    }
+
+    .logo {
+      position: absolute;
+      width: 145px;
+      left: 35px;
+      top: 22px;
+      z-index: 2;
+    }
+
+    .container {
+      position: absolute;
+      right: 35px;
+      top: 45px;
+      display: flex;
+      align-items: center;
+      gap: 25px;
+      z-index: 2;
+    }
+
+    .menu-link {
+      position: sticky;
+      color: white;
+      text-decoration: none;
+      font-size: 21px;
+    }
+
+    .menu-link:hover {
+      text-decoration: underline;
+    }
+
+    .button {
+      display: inline-block;
+      background: #b9ab6f;
+      color: white;
+      padding: 11px 19px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-size: 17px;
+      border: none;
+      cursor: pointer;
+      font-family: inherit;
+      transition: background .2s;
+    }
+
+    .button:hover {
+      background: #a5975e;
+    }
+
+    .headline {
+      position: absolute;
+      left: 5%;
+      top: 48%;
+      transform: translateY(-25%);
+      color: white;
+      font-size: clamp(38px, 5vw, 65px);
+      line-height: 1.12;
+      max-width: 520px;
+      margin: 0;
+      font-weight: 700;
+    }
+
+    /* Allgemeine Abschnitte */
+    section {
+      scroll-margin-top: 25px;
+    }
+
+    h2 {
+      text-align: center;
+      font-size: clamp(34px, 4vw, 48px);
+      font-weight: 500;
+      margin: 0 0 38px;
+    }
+
+    h3 {
+      font-weight: 600;
+    }
+
+    .description-section {
+      padding: 55px 9%;
+      display: flex;
+      align-items: center;
+      gap: 50px;
+      line-height: 1.8;
+      font-size: 17px;
+    }
+
+    .half-width {
+      width: 50%;
+    }
+
+    /* Vorstellung */
+    .intro {
+      background: #eeebdf;
+      text-align: center;
+      padding: 60px 9%;
+    }
+
+    .intro p {
+      max-width: 850px;
+      margin: auto;
+      line-height: 1.9;
+      font-size: 18px;
+    }
+
+    /* Produkte */
+    #produkt {
+      padding: 90px 7%;
+      background: #f8f6f0;
+    }
+
+    #produkt h2 {
+      margin-bottom: 55px;
+    }
+
+    .product-list {
+      display: flex;
+      justify-content: center;
+      align-items: stretch;
+      gap: 40px;
+      flex-wrap: wrap;
+    }
+
+    .product {
+      background: #fff;
+      width: 430px;
+      border-radius: 16px;
+      overflow: hidden;
+      text-align: center;
+      box-shadow: 0 8px 30px #00000015;
+      padding-bottom: 35px;
+      transition: transform .3s, box-shadow .3s;
+    }
+
+    .product:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 14px 35px #00000020;
+    }
+
+    .product img {
+      width: 100%;
+      height: 370px;
+      object-fit: cover;
+      display: block;
+      background: #e8e3d6;
+    }
+
+    /* Bildposition */
+    .product:first-child img {
+       object-position: 70% center;
+    }
+
+    /* Bildposition */
+    .product h3 {
+      font-size: 30px;
+      margin: 28px 15px 15px;
+      color: #343326;
+      font-weight: 600;
+    }
+
+    .product p {
+      color: #777568;
+      font-size: 19px;
+      line-height: 1.9;
+      padding: 0 30px;
+      min-height: auto;
+      margin: 15px 0 20px;
+    }
+
+    .price {
+      display: block;
+      margin: 22px 12px;
+      font-size: 27px;
+      font-weight: 600;
+      color: #343326;
+    }
+
+    .product .button {
+      display: inline-block;
+      font-size: 19px;
+      min-width: 210px;
+      padding: 15px 35px;
+      border-radius: 8px;
+      background: #b9ab6f;
+      color: white;
+      text-decoration: none;
+      transition: background .3s, transform .3s;
+      box-shadow: 0 4px 12px #b9ab6f40;
+    }
+
+    .product .button:hover {
+      background: #968752;
+      transform: scale(1.04);
+    }
+
+    /* Standort */
+    #standort {
+      background: #eeebdf;
+      padding-bottom: 25px;
+    }
+
+    #standort h2,
+    #kontakt h2 {
+      padding-top: 60px;
+    }
+
+    iframe {
+      min-height: 320px;
+      border: 0;
+      border-radius: 8px;
+    }
+
+    /* Kontakt */
+    #kontakt {
+      padding-bottom: 65px;
+      background: #f8f6f0;
+    }
+
+    .contact-text {
+      text-align: center;
+      display: block;
+    }
+
+    .contact-text a {
+      color: #777044;
+      text-decoration: none;
+    }
+
+    .contact-text a:hover {
+      text-decoration: underline;
+    }
+
+    footer {
+      background: black;
+      color: white;
+      text-align: center;
+      padding: 22px;
+      font-size: 15px;
+    }
+
+    /* Smartphones */
+    @media (max-width: 750px) {
+      .hero {
+        min-height: 600px;
+      }
+
+      .logo {
+        width: 105px;
+        left: 18px;
+        top: 15px;
+      }
+
+      .container {
+        top: 25px;
+        right: 15px;
+        gap: 12px;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+        max-width: 65%;
+      }
+
+      .menu-link {
+        font-size: 14px;
+      }
+
+      .headline {
+        left: 25px;
+        top: 48%;
+        font-size: 43px;
+      }
+
+      .description-section {
+        flex-direction: column;
+        padding: 40px 8%;
+        gap: 25px;
+      }
+
+      .half-width {
+        width: 100%;
+      }
+
+      iframe {
+        min-height: 280px;
+      }
+
+      .product {
+        width: 100%;
+        max-width: 430px;
+      }
+
+      .product img {
+        height: 300px;
+      }
+
+      .product h3 {
+        font-size: 26px;
+      }
+
+      .product p {
+        font-size: 17px;
+        padding: 0 22px;
+      }
+
+      .price {
+        font-size: 24px;
+      }
+
+      #produkt {
+        padding: 55px 6%;
+      }
+    }
+  </style>
+</head>
+
+<body id="home">
+
+  <!-- Startseite -->
+  <header class="hero">
+
+    <img src="../img/Logo.png" class="logo" alt="ÉLORA Logo">
+
+    <nav class="container">
+      <a class="menu-link" href="#home">HOME</a>
+      <a class="menu-link" href="#produkt">UNSER PRODUKT</a>
+      <a class="menu-link" href="#standort">STANDORT</a>
+      <a class="menu-link button" href="#kontakt">KONTAKT</a>
+    </nav>
+
+    <h1 class="headline">
+      DEINE OASE.<br>
+      DEINE RUHE.<br>
+      DEIN DUFT.
+    </h1>
+
+  </header>
+
+  <!-- Vorstellung -->
+  <section class="intro">
+
+    <h2>WILLKOMMEN BEI ÉLORA</h2>
+
+    <p>
+      Unsere Raumdüfte bringen angenehme Duftnoten
+      in dein Zuhause. Mit einem schlichten Design
+      und ausgewählten Düften möchten wir eine
+      besondere Atmosphäre schaffen.
+
+      <br><br>
+
+      <em>Dein Zuhause. Dein Duft. Dein Moment.</em>
+    </p>
+
+  </section>
+
+  <!-- Produkte -->
+  <section id="produkt">
+
+    <h2>UNSER PRODUKT</h2>
+
+    <div class="product-list">
+
+      <!-- Produkt -->
+      <article class="product">
+
+        <img
+          src="../img/ÉLORA_Bild_2.jpg"
+          alt="ÉLORA SLIM COLLECTION">
+
+        <h3>ÉLORA SLIM COLLECTION</h3>
+
+        <p>
+          Beruhigende Wirkung und authentische Duftnoten. Unsere ÉLORA-SLIM-COLLECTION beinhaltet einen Duft, der die Sinne beruhigt und eine entspannte Atmosphäre schafft.
+        </p>
+
+        <span class="price">CHF 15.–</span>
+
+        <a class="button"
+           href="https://www.twint.ch/">
+          Kaufen
+        </a>
+
+      </article>
+
+    </div>
+
+  </section>
+
+  <!-- Standort -->
+  <section id="standort">
+
+    <h2>UNSER STANDORT</h2>
+
+    <div class="description-section">
+
+      <div class="half-width">
+
+        <h3>Wir sind von der Kantonsschule Wettingen</h3>
+
+        <p>
+          ÉLORA ist unser Projekt im Rahmen
+          der Projektarbeit. Wir entwickeln
+          unsere Idee an der Kantonsschule Wettingen.
+        </p>
+
+        <p>
+          Kantonsschule Wettingen<br>
+          Wettingen, Schweiz
+        </p>
+
+      </div>
+
+      <iframe
+        class="half-width"
+        src="https://www.google.com/maps?q=Kantonsschule%20Wettingen&output=embed"
+        loading="lazy"
+        title="Standort der Kantonsschule Wettingen"
+        allowfullscreen>
+      </iframe>
+
+    </div>
+
+  </section>
+
+  <!-- Kontakt -->
+  <section id="kontakt">
+
+    <h2>KONTAKT</h2>
+
+    <div class="description-section contact-text">
+
+      <p>
+        Habt ihr Fragen zu unseren Produkten?
+        Dann schreibt uns gerne.
+
+        <br><br>
+
+        <strong>E-Mail:</strong>
+        <a href="mailto:we_are@elora.ch">we_are@elora.ch</a>
+
+        <br>
+
+        <strong>Instagram:</strong>
+        <a href="../img/Instagram Profil.png" target="_blank">Folge uns auf Instagram</a>
+      </p>
+
+    </div>
+
+  </section>
+
+  <footer>
+    © 2026 ÉLORA
+  </footer>
+
+</body>
+</html>

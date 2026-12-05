@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ÉLORA</title>
+ 
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap%22 rel="stylesheet">
+ 
+    <style>
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            font-family: "Playfair Display", serif; font-optical-sizing: auto; font-weight: weight; font-style: normal;
+        }
+       
+ 
+        .header-image {
+            height: 100vh;
+            width: 100%;
+            object-fit: cover;
+            filter: brightness(0.5);
+        }
+ 
+        .container {
+            position: absolute;
+            right: 32px;
+            top: 50px;
+            font-size: 24px;
+        }  
+ 
+        .menu-link {
+          color: white;
+          text-decoration: none;
+          margin-left: 16px;
+        }
+ 
+        .menu-link:hover {
+          text-decoration: underline;
+        }
+ 
+        .logo {
+          position: absolute;
+          width: 15%;
+          left: 32px;
+          top: 16px;
+        }
+ 
+        .headline {
+          position: absolute;
+          left: 60px;
+          top: 300px;
+          color: white;
+          font-size: 50px;
+          width: 400px;
+        }
+ 
+        .description-section {
+          height: 500px;
+          padding: 30px 100px;
+          display: flex;
+          gap: 50px;
+        }
+ 
+        .button {
+          background-color: #b9ab6f;
+          padding: 8px;
+          border-radius: 8px;
+        }
+ 
+        .half-width {
+          width: 50%;
+        }
+ 
+        h2 {
+          text-align: center;
+          font-size: 45px;
+        }
+    </style>
+  </head>
+  <body id="home">
+    <img class="header-image" src="../img/ÉLORA TITEL BILD.png">
+    <div class="container">
+        <a class="menu-link" href="#home">HOME</a>
+        <a class="menu-link" href="#produkt">UNSER PRODUKT</a>
+        <a class="menu-link" href="#standort">STANDORT</a>
+        <a class="menu-link button" href="#kontakt">KONTAKT</a>
+    </div>
+ 
+    <h1 class="headline"> DEINE OASE. DEINE RUHE. DEIN DUFT. </h1>
+    <img src="../img/Logo.png" class="logo">
+
+    # Zuweisungen der Buttons zu den jeweiligen Abschnitten in der Website
+    <section id="produkt">
+    <h2>UNSERE PRODUKTE</h2>
+    <div class="description-section">
+        UNSERE RAUMDÜFTE SIND HANDGEFERTIGT UND BESTEHEN AUS NATÜRLICHEN ZUTATEN. SIE VERFÜGEN ÜBER EINEN LANGANHALTENDEN DUFT UND SIND IN VERSCHIEDENEN GRÖSSEN ERHÄLTLICH.
+    </div>
+</section>
+
+    <section id="standort">
+    <h2>UNSER STANDORT</h2>
+    <div class="description-section">
+      <div class="half-width">
+        WIR SIND VON DER KSWE
+      </div>
+      <iframe class="half-width" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2697.76049751682!2d8.310513475718704!3d47.455607898392536!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x4790132e9b4a8955%3A0xc1dca38ae0f8e226!2sKantonsschule%20Wettingen!5e0!3m2!1sde!2sch!4v1795168355086!5m2!1sde!2sch%22 style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+    </div>
+</section>
+
+    <section id="kontakt">
+    <h2>KONTAKT</h2>
+
+    <div class="description-section">
+        HIER FINDET IHR UNSERE KONTAKTDATEN.
+    </div>
+</section>
+
+  </body>
+</html>
+ 
